@@ -1,0 +1,2 @@
+model,cv_roc_auc,cv_pr_auc,cv_f1,params
+LogisticRegression_baseline,0.7275591199715595,0.5045806730054253,0.48124144130035357,"class_weight=balanced, scaled numeric, one-hot categoricals"

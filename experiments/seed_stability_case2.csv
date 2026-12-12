@@ -1,0 +1,6 @@
+seed,top3,lime_r2
+0,"pay_1, pay_3, pay_amt2",0.08166004933990956
+1,"pay_1, limit_bal, pay_amt2",0.06804965537096286
+2,"pay_1, sex, pay_3",0.06315047538234608
+3,"pay_1, pay_amt2, pay_amt6",0.07498368585990056
+4,"pay_1, limit_bal, pay_amt6",0.06921439534102591
