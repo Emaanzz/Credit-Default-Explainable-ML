@@ -18,34 +18,64 @@ st.set_page_config(page_title="Credit Default Risk Explainer", layout="wide")
 # =====================================================================
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
 html, body, [class*="css"], .stMarkdown, button, input, select, textarea { font-family: 'Inter', sans-serif; }
 
-/* page background: soft colourful gradient instead of plain white */
 .stApp { background: linear-gradient(135deg, #dfe6ff 0%, #f3e3ff 30%, #d8f3ff 65%, #fff0d6 100%); background-attachment: fixed; }
-
-/* transparent top bar, and enough space so nothing is hidden under it */
 header[data-testid="stHeader"] { background: transparent; }
 .block-container { padding-top: 4.2rem; padding-left: 3rem; padding-right: 3rem; max-width: 1600px; }
 #MainMenu, footer { visibility: hidden; }
-
-/* remove the "Press Enter to submit form" hint that overlaps the numbers */
 [data-testid="InputInstructions"] { display: none; }
 
 @keyframes gradientShift { 0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
 @keyframes fadeUp { from {opacity: 0; transform: translateY(18px);} to {opacity: 1; transform: none;} }
 @keyframes slideIn { from {left: 0%;} to {left: var(--pos);} }
-@keyframes pulseGlow { 0%,100% {box-shadow: 0 0 0 0 rgba(99,102,241,.45);} 50% {box-shadow: 0 0 0 10px rgba(99,102,241,0);} }
+@keyframes pulseGlow { 0%,100% {box-shadow: 0 0 0 0 rgba(255,255,255,.55);} 50% {box-shadow: 0 0 0 10px rgba(255,255,255,0);} }
+@keyframes floatCard { 0%,100% {transform: translateY(0) rotate(-4deg);} 50% {transform: translateY(-10px) rotate(-3deg);} }
+@keyframes shine { 0% {background-position: 160% 0;} 60%,100% {background-position: -60% 0;} }
 
+/* ---------------- hero with credit card ---------------- */
 .hero { background: linear-gradient(120deg, #6366f1, #8b5cf6, #ec4899, #f59e0b); background-size: 300% 300%;
   animation: gradientShift 14s ease infinite, fadeUp .7s ease both; border-radius: 26px; padding: 2.4rem 2.8rem;
-  color: white; box-shadow: 0 22px 44px rgba(99,102,241,.28); margin-bottom: 1.4rem; }
+  color: white; box-shadow: 0 22px 44px rgba(99,102,241,.28); margin-bottom: 1.4rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+.hero-text { flex: 1 1 420px; min-width: 280px; }
 .hero h1 { color: white; font-size: 2.5rem; font-weight: 800; margin: 0 0 .5rem 0; padding: 0; letter-spacing: -.02em; line-height: 1.15; }
-.hero p { color: rgba(255,255,255,.94); font-size: 1.08rem; margin: 0; max-width: 820px; line-height: 1.55; }
+.hero p { color: rgba(255,255,255,.94); font-size: 1.08rem; margin: 0; max-width: 780px; line-height: 1.55; }
 .hero .pill { display: inline-block; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.4);
   padding: .3rem .9rem; border-radius: 999px; font-size: .8rem; font-weight: 600; margin: 1rem .45rem 0 0; }
 
-.section-title { font-size: 1.3rem; font-weight: 800; color: #1e293b; margin: 1.6rem 0 .6rem 0; letter-spacing: -.01em; }
+.cc-wrap { position: relative; width: 350px; height: 225px; flex: 0 0 350px; margin-right: 1rem; }
+.cc { position: absolute; top: 0; left: 0; box-sizing: border-box; width: 330px; height: 202px; border-radius: 20px; padding: 1.15rem 1.4rem;
+  background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 45%, #6d28d9 75%, #be185d 100%); color: white; overflow: hidden;
+  box-shadow: 0 24px 40px rgba(30,27,75,.45); animation: floatCard 6s ease-in-out infinite; z-index: 2; }
+.cc::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.25) 50%, transparent 70%); background-size: 250% 100%;
+  animation: shine 5s ease-in-out infinite; }
+.cc.back { top: 22px; left: 20px; z-index: 1; opacity: .55; animation: none; transform: rotate(5deg);
+  background: linear-gradient(135deg, #0f172a, #334155); box-shadow: 0 18px 30px rgba(15,23,42,.3); }
+.cc.back::after { display: none; }
+.cc-top { display: flex; align-items: center; }
+.cc-chip { width: 46px; height: 35px; border-radius: 7px; position: relative; box-sizing: border-box;
+  background: linear-gradient(135deg, #fde68a, #f59e0b 55%, #fcd34d); box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+.cc-chip::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(120,70,0,.5); }
+.cc-chip::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(120,70,0,.5); }
+.cc-nfc { position: relative; width: 26px; height: 26px; margin-left: .9rem; }
+.cc-nfc span { position: absolute; top: 50%; left: 0; box-sizing: border-box; border: 2px solid transparent;
+  border-right-color: rgba(255,255,255,.85); border-radius: 50%; transform: translateY(-50%); }
+.cc-nfc span:nth-child(1) { width: 8px; height: 8px; }
+.cc-nfc span:nth-child(2) { width: 16px; height: 16px; }
+.cc-nfc span:nth-child(3) { width: 24px; height: 24px; }
+.cc-brand { margin-left: auto; font-size: .68rem; font-weight: 700; letter-spacing: .16em; opacity: .92; text-align: right; }
+.cc-number { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 1.15rem; font-weight: 600; letter-spacing: .08em; margin: 1.7rem 0 1.1rem 0; }
+.cc-bottom { display: flex; justify-content: space-between; }
+.cc-lbl { font-size: .56rem; letter-spacing: .14em; opacity: .75; font-weight: 600; }
+.cc-val { font-size: .8rem; font-weight: 700; letter-spacing: .08em; margin-top: .15rem; }
+
+/* ---------------- headings, cards, chips ---------------- */
+.section-title { font-size: 1.3rem; font-weight: 800; color: #1e293b; margin: 1.6rem 0 .6rem 0; letter-spacing: -.01em; display: flex; align-items: center; }
+.section-title::before { content: ""; display: inline-block; width: 26px; height: 19px; border-radius: 5px; margin-right: .7rem; flex: 0 0 26px;
+  background: linear-gradient(135deg, #fde68a, #f59e0b 60%, #fcd34d); box-shadow: 0 3px 8px rgba(245,158,11,.35); }
 .section-sub { color: #566178; font-size: .93rem; margin: -.3rem 0 .8rem 0; }
 
 .card { background: linear-gradient(145deg, rgba(255,255,255,.55), rgba(238,242,255,.78)); backdrop-filter: blur(6px);
@@ -56,11 +86,20 @@ header[data-testid="stHeader"] { background: transparent; }
 .card .value { font-size: 1.85rem; font-weight: 800; color: #1e293b; line-height: 1.25; margin-top: .15rem; }
 .card .sub { font-size: .84rem; color: #566178; margin-top: .2rem; line-height: 1.4; }
 
-.meter-wrap { padding: .4rem .3rem 0 .3rem; }
-.meter-track { height: 16px; border-radius: 999px; position: relative; background: linear-gradient(90deg, #34d399 0%, #fbbf24 50%, #f87171 100%); }
-.meter-marker { position: absolute; top: -7px; left: var(--pos); width: 30px; height: 30px; border-radius: 50%; background: white;
-  border: 5px solid #4f46e5; transform: translateX(-50%); animation: slideIn 1.3s cubic-bezier(.2,.8,.2,1) both, pulseGlow 2.4s ease-in-out 1.3s infinite; }
-.meter-scale { display: flex; justify-content: space-between; font-size: .78rem; color: #64748b; margin-top: .55rem; font-weight: 600; }
+/* ---------------- risk score shown as a credit card ---------------- */
+.cc-result { position: relative; overflow: hidden; border-radius: 24px; padding: 1.5rem 1.9rem 1.6rem 1.9rem; color: white; margin-bottom: 1rem;
+  background: var(--grad); box-shadow: 0 20px 40px rgba(30,41,59,.28); animation: fadeUp .7s ease both; }
+.cc-result::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.2) 50%, transparent 70%); background-size: 250% 100%;
+  animation: shine 6s ease-in-out infinite; }
+.cc-score { font-size: 3.6rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; margin: 1.1rem 0 .15rem 0; }
+.cc-level { font-size: 1rem; font-weight: 600; opacity: .95; letter-spacing: .02em; margin-bottom: 1.3rem; }
+.meter-wrap { padding: .4rem .3rem 0 .3rem; position: relative; z-index: 1; }
+.meter-track { height: 14px; border-radius: 999px; position: relative; background: linear-gradient(90deg, #34d399 0%, #fbbf24 50%, #f87171 100%);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.55); }
+.meter-marker { position: absolute; top: -8px; left: var(--pos); width: 30px; height: 30px; border-radius: 50%; background: white;
+  border: 5px solid #1e293b; transform: translateX(-50%); animation: slideIn 1.3s cubic-bezier(.2,.8,.2,1) both, pulseGlow 2.4s ease-in-out 1.3s infinite; }
+.meter-scale { display: flex; justify-content: space-between; font-size: .78rem; color: rgba(255,255,255,.88); margin-top: .6rem; font-weight: 600; }
 
 .chip { display: inline-block; padding: .28rem .75rem; border-radius: 999px; font-size: .82rem; font-weight: 600; margin: .15rem .25rem .15rem 0; background: #e0e7ff; color: #4338ca; }
 .chip.shared { background: #bbf7d0; color: #15803d; }
@@ -76,9 +115,9 @@ header[data-testid="stHeader"] { background: transparent; }
 .story { background: linear-gradient(145deg, rgba(255,255,255,.55), rgba(238,242,255,.8)); border-radius: 18px; padding: 1.3rem 1.5rem;
   border: 1px solid rgba(99,102,241,.18); box-shadow: 0 8px 24px rgba(30,41,59,.08); font-size: 1.03rem; line-height: 1.7; color: #1e293b; animation: fadeUp .7s ease both; }
 
-/* the input form: tinted panel, white input boxes */
+/* ---------------- form: dark stripe like the back of a card ---------------- */
 [data-testid="stForm"] { background: linear-gradient(135deg, rgba(224,231,255,.85), rgba(245,232,255,.8), rgba(207,243,255,.75));
-  border: 1px solid rgba(99,102,241,.2); border-radius: 22px; padding: 1.4rem 1.6rem; box-shadow: 0 10px 30px rgba(30,41,59,.08); }
+  border: 1px solid rgba(99,102,241,.2); border-top: 18px solid #312e81; border-radius: 22px; padding: 1.4rem 1.6rem; box-shadow: 0 10px 30px rgba(30,41,59,.08); }
 [data-testid="stForm"] input, [data-testid="stForm"] [data-baseweb="select"] > div { background: rgba(255,255,255,.85); }
 
 [data-testid="stFormSubmitButton"] button, .stButton button { background: linear-gradient(120deg, #6366f1, #8b5cf6, #ec4899); background-size: 200% 200%;
@@ -128,6 +167,12 @@ for i, m in enumerate(SHORT, 1):
     PRETTY[f"pay_{i}"] = f"Repayment status ({m})"
     PRETTY[f"bill_amt{i}"] = f"Bill amount ({m})"
     PRETTY[f"pay_amt{i}"] = f"Payment made ({m})"
+
+LEVEL_GRAD = {
+    "Low": "linear-gradient(135deg, #0f766e 0%, #10b981 60%, #34d399 100%)",
+    "Moderate": "linear-gradient(135deg, #b45309 0%, #f59e0b 60%, #fbbf24 100%)",
+    "High": "linear-gradient(135deg, #7f1d1d 0%, #e11d48 60%, #fb7185 100%)",
+}
 
 
 def show_val(f, v):
@@ -244,14 +289,21 @@ with st.sidebar:
     st.caption("Trained on 2005 Taiwan data. For learning only, not for real credit decisions.")
 
 # =====================================================================
-# Hero
+# Hero (with a decorative credit card)
 # =====================================================================
+NFC = '<div class="cc-nfc"><span></span><span></span><span></span></div>'
 st.markdown(
-    '<div class="hero"><h1>Credit Card Default Risk Explainer</h1>'
+    '<div class="hero"><div class="hero-text"><h1>Credit Card Default Risk Explainer</h1>'
     '<p>Enter a client’s details to see the predicted risk of missing next month’s payment, '
     'and understand <b>why</b> the model predicts it.</p>'
     '<span class="pill">Black-box model</span><span class="pill">LIME</span>'
-    '<span class="pill">SHAP</span><span class="pill">Output scale: probability</span></div>',
+    '<span class="pill">SHAP</span><span class="pill">Output scale: probability</span></div>'
+    '<div class="cc-wrap"><div class="cc back"></div>'
+    '<div class="cc"><div class="cc-top"><div class="cc-chip"></div>' + NFC +
+    '<div class="cc-brand">RISK EXPLAINER</div></div>'
+    '<div class="cc-number"><span>••••</span><span>••••</span><span>••••</span><span>2005</span></div>'
+    '<div class="cc-bottom"><div><div class="cc-lbl">CARD HOLDER</div><div class="cc-val">CLIENT PROFILE</div></div>'
+    '<div><div class="cc-lbl">DATA PERIOD</div><div class="cc-val">04/05 - 09/05</div></div></div></div></div></div>',
     unsafe_allow_html=True)
 
 # =====================================================================
@@ -330,8 +382,10 @@ else:
     with tabs[0]:
         pos = min(max(p * 100, 2), 98)
         st.markdown(
-            f'<div class="card"><div class="label">Model risk score (probability scale)</div>'
-            f'<div class="value" style="font-size:2.8rem;color:{color}">{p:.1%}</div>'
+            f'<div class="cc-result" style="--grad:{LEVEL_GRAD[level]}">'
+            f'<div class="cc-top"><div class="cc-chip"></div>{NFC}<div class="cc-brand">MODEL RISK SCORE</div></div>'
+            f'<div class="cc-score">{p:.1%}</div>'
+            f'<div class="cc-level">{level} risk · probability scale</div>'
             f'<div class="meter-wrap"><div class="meter-track"><div class="meter-marker" style="--pos:{pos:.1f}%"></div></div>'
             f'<div class="meter-scale"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div></div>',
             unsafe_allow_html=True)
@@ -429,8 +483,9 @@ else:
             'such as the monthly bill amounts.<br>'
             '• LIME draws random samples, so its details can change a little from run to run.<br>'
             '• The model learned from 2005 data from Taiwan. It should not be used for real credit decisions, '
-            'and it uses personal details such as age and sex, which raises fairness concerns.</div>'
-            '• The model was trained to catch defaulters, so its scores run higher than real default frequencies (about 22% of clients default). Read them as relative risk scores, not exact probabilities.<br>',
+            'and it uses personal details such as age and sex, which raises fairness concerns.<br>'
+            '• The model was trained to catch defaulters, so its scores run higher than real default frequencies '
+            '(about 22% of clients default). Read them as relative risk scores, not exact probabilities.</div>',
             unsafe_allow_html=True)
 
 st.markdown('<div style="text-align:center;color:#64748b;font-size:.8rem;margin-top:2.5rem">'
