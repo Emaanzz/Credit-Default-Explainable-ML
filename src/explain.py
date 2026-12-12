@@ -55,16 +55,18 @@ def lime_explain(explainer, model, x_row, num_samples=5000):
 def shap_explain(explainer, model, x_row):
     names = list(x_row.index)
     x_df = pd.DataFrame([x_row.values], columns=names)
-    sv = np.asarray(explainer.shap_values(x_df, check_additivity=False))[0]
-    base = float(np.ravel(explainer.expected_value)[0])
+    vals = explainer.shap_values(x_df, check_additivity=False)
+    if isinstance(vals, list):                 # older SHAP: one array per class
+        sv = np.asarray(vals[-1])[0]
+    else:
+        arr = np.asarray(vals)
+        sv = arr[0, :, -1] if arr.ndim == 3 else arr[0]   # class 1 for 2-class models
+    ev = np.ravel(explainer.expected_value)
+    base = float(ev[-1])                       # class 1 baseline
     model_pred = float(model.predict_proba(x_df)[0, 1])
     recon = base + float(sv.sum())
-    return {
-        "values": dict(zip(names, sv.astype(float))),
-        "base": base, "reconstructed": recon, "model_pred": model_pred,
-        "abs_error": abs(recon - model_pred),
-        "scale": "probability",
-    }
+    return {"values": dict(zip(names, sv.astype(float))), "base": base, "reconstructed": recon,
+            "model_pred": model_pred, "abs_error": abs(recon - model_pred), "scale": "probability"}
 
 
 def agreement(lime_weights, shap_values, k=3):

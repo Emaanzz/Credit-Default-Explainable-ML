@@ -159,7 +159,7 @@ def title(text, sub=""):
 
 
 def risk_level(p):
-    if p < 0.20:
+    if p < 0.25:
         return "Low", "#10b981"
     if p < 0.50:
         return "Moderate", "#f59e0b"
@@ -330,13 +330,13 @@ else:
     with tabs[0]:
         pos = min(max(p * 100, 2), 98)
         st.markdown(
-            f'<div class="card"><div class="label">Estimated probability of default</div>'
+            f'<div class="card"><div class="label">Model risk score (probability scale)</div>'
             f'<div class="value" style="font-size:2.8rem;color:{color}">{p:.1%}</div>'
             f'<div class="meter-wrap"><div class="meter-track"><div class="meter-marker" style="--pos:{pos:.1f}%"></div></div>'
             f'<div class="meter-scale"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div></div>',
             unsafe_allow_html=True)
         m1, m2, m3 = st.columns(3)
-        m1.markdown(card("Risk level", level, "Low < 20% · Moderate 20-50% · High ≥ 50%", 0.1, color), unsafe_allow_html=True)
+        m1.markdown(card("Risk level", level, "Low < 25% · Moderate 25-50% · High ≥ 50%", 0.1, color), unsafe_allow_html=True)
         m2.markdown(card("Predicted class", "Default" if p >= 0.5 else "No default", "Using a 0.5 probability threshold", 0.2, "#6366f1"), unsafe_allow_html=True)
         m3.markdown(card("Average client", f"{shap_res['base']:.1%}", "Model's baseline (SHAP expected value)", 0.3, "#8b5cf6"), unsafe_allow_html=True)
 
@@ -410,7 +410,7 @@ else:
         s = shap_res["values"]
         up = [f for f, v in sorted(s.items(), key=lambda kv: kv[1], reverse=True) if v > 0][:3]
         down = [f for f, v in sorted(s.items(), key=lambda kv: kv[1]) if v < 0][:3]
-        text = (f"For this client, the model estimates about a <b>{p:.0%}</b> chance of missing next month’s payment, "
+        text = (f"For this client, the model gives a risk score of <b>{p:.0%}</b> for missing next month’s payment, "
                 f"which we call <b>{level.lower()}</b> risk. An average client in the training data sits around {shap_res['base']:.0%}.<br><br>")
         if up:
             text += "<b>What pushed the risk up the most:</b> " + ", ".join(label(f, x) for f in up) + ".<br><br>"
@@ -429,7 +429,8 @@ else:
             'such as the monthly bill amounts.<br>'
             '• LIME draws random samples, so its details can change a little from run to run.<br>'
             '• The model learned from 2005 data from Taiwan. It should not be used for real credit decisions, '
-            'and it uses personal details such as age and sex, which raises fairness concerns.</div>',
+            'and it uses personal details such as age and sex, which raises fairness concerns.</div>'
+            '• The model was trained to catch defaulters, so its scores run higher than real default frequencies (about 22% of clients default). Read them as relative risk scores, not exact probabilities.<br>',
             unsafe_allow_html=True)
 
 st.markdown('<div style="text-align:center;color:#64748b;font-size:.8rem;margin-top:2.5rem">'

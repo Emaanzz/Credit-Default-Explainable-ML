@@ -16,7 +16,7 @@ X_test = pd.read_csv("data/test.csv").drop(columns="default")
 lime_exp = build_lime_explainer(X_train, seed=SEED)
 shap_exp = build_shap_explainer(model, background)
 
-# ---------- 1. Evaluate 50 random test observations ----------
+# ---------- 1. Evaluate 30 random test observations ----------
 sample = X_test.sample(N_OBS, random_state=SEED)
 rows = []
 for n, (idx, x) in enumerate(sample.iterrows(), 1):
@@ -39,11 +39,11 @@ for n, (idx, x) in enumerate(sample.iterrows(), 1):
 
 res = pd.DataFrame(rows)
 res["directional_agreement"] = pd.to_numeric(res["directional_agreement"])
-res.to_csv("experiments/eval_50_observations.csv", index=False)
+res.to_csv("experiments/eval_30_observations.csv", index=False)
 
 metrics = ["lime_r2", "shap_abs_error", "top3_agreement", "directional_agreement"]
 summary = res[metrics].agg(["mean", "median", "std", "min", "max"]).T
-summary.to_csv("experiments/eval_50_summary.csv")
+summary.to_csv("experiments/eval_30_summary.csv")
 print("\n\n=== Summary over", N_OBS, "test observations ===")
 print(summary.round(4))
 print(summary.round(4).to_string())
