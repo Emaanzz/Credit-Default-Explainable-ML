@@ -130,6 +130,50 @@ header[data-testid="stHeader"] { background: transparent; }
 .stTabs [aria-selected="true"] { background: linear-gradient(120deg, #6366f1, #8b5cf6); color: white !important; border: none; }
 .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] { display: none; }
 [data-testid="stSidebar"] { background: linear-gradient(180deg, #dfe6ff, #f6e3ff); }
+/* ---------------- plain language shown as a bank statement ---------------- */
+@keyframes rowIn { from {opacity: 0; transform: translateX(-16px);} to {opacity: 1; transform: none;} }
+@keyframes coinFlip { 0%,100% {transform: scaleX(1);} 50% {transform: scaleX(.12);} }
+@keyframes coinBob { 0%,100% {margin-top: 0;} 50% {margin-top: -7px;} }
+@keyframes stampIn { 0% {opacity: 0; transform: rotate(-8deg) scale(2.4);} 60% {opacity: 1; transform: rotate(-8deg) scale(.92);} 100% {opacity: 1; transform: rotate(-8deg) scale(1);} }
+@keyframes balancePulse { 0%,100% {box-shadow: 0 0 0 0 rgba(99,102,241,0);} 50% {box-shadow: 0 0 0 8px rgba(99,102,241,.16);} }
+
+.stmt { position: relative; background: #fffdf7; border-radius: 4px 4px 18px 18px; padding: 1.6rem 1.8rem 1.3rem 1.8rem; color: #1e293b;
+  box-shadow: 0 18px 40px rgba(30,41,59,.18); animation: fadeUp .7s ease both; margin: .9rem 0 .5rem 0; }
+.stmt::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px;
+  background: radial-gradient(circle at 8px 0, transparent 6px, #fffdf7 6.5px); background-size: 16px 8px; background-repeat: repeat-x; }
+.stmt-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: .9rem; border-bottom: 2px solid #1e293b; }
+.stmt-title { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 700; font-size: 1.2rem; letter-spacing: .14em; }
+.stmt-sub { font-size: .76rem; color: #64748b; margin-top: .25rem; line-height: 1.45; }
+.coins { display: flex; gap: .35rem; align-items: flex-end; }
+.coin { display: block; width: 28px; height: 28px; border-radius: 50%; position: relative;
+  background: radial-gradient(circle at 35% 30%, #fff3b0, #f59e0b 60%, #b45309); box-shadow: inset 0 0 0 3px rgba(180,83,9,.45), 0 4px 8px rgba(180,83,9,.3);
+  animation: coinFlip 2.6s ease-in-out infinite, coinBob 2.6s ease-in-out infinite; }
+.coin::after { content: "\\24"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: .85rem; color: rgba(120,53,15,.85); }
+.coin:nth-child(2) { animation-delay: .35s; }
+.coin:nth-child(3) { animation-delay: .7s; }
+.stmt-summary { display: flex; gap: .9rem; margin: 1rem 0 .8rem 0; flex-wrap: wrap; }
+.stmt-box { flex: 1 1 180px; border: 1.5px dashed #cbd5e1; border-radius: 10px; padding: .6rem .9rem; }
+.stmt-box .l { font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: #64748b; font-weight: 700; }
+.stmt-box .v { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 1.55rem; font-weight: 700; margin-top: .1rem; }
+.st-grid { display: grid; grid-template-columns: minmax(0, 1fr) 84px 84px; gap: .6rem; align-items: center; }
+.st-head { padding: .4rem 0; font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: #64748b; font-weight: 700; border-bottom: 1px solid #1e293b; }
+.st-head div:nth-child(2), .st-head div:nth-child(3) { text-align: right; }
+.st-row { padding: .55rem 0; border-bottom: 1px dashed #dbe2ea; opacity: 0; animation: rowIn .5s ease forwards; }
+.st-desc { font-size: .88rem; font-weight: 500; line-height: 1.35; }
+.st-tag { display: inline-block; margin-left: .5rem; font-size: .58rem; padding: .08rem .4rem; border-radius: 4px; letter-spacing: .07em; font-weight: 700; vertical-align: 1px; }
+.st-amt, .st-bal { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .9rem; text-align: right; }
+.st-bal { color: #475569; }
+.st-row.debit .st-amt { color: #be123c; font-weight: 700; }
+.st-row.debit .st-tag { background: #ffe4e6; color: #be123c; }
+.st-row.credit .st-amt { color: #15803d; font-weight: 700; }
+.st-row.credit .st-tag { background: #dcfce7; color: #15803d; }
+.st-row.total { border-top: 2px solid #1e293b; border-bottom: none; background: #f1f5f9; border-radius: 0 0 8px 8px; padding: .75rem .4rem; }
+.st-row.total .st-desc { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .82rem; }
+.st-row.total .st-bal { color: #1e293b; font-weight: 800; font-size: 1.15rem; }
+.stmt-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.1rem; font-size: .72rem; color: #64748b; line-height: 1.5; }
+.stamp { flex: 0 0 auto; border: 3px double var(--c); color: var(--c); border-radius: 8px; padding: .3rem .9rem; font-weight: 800; letter-spacing: .14em;
+  font-size: .95rem; opacity: 0; animation: stampIn .5s cubic-bezier(.2,.8,.2,1) forwards; text-transform: uppercase; }
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -459,34 +503,83 @@ else:
         with st.expander("See the 10 largest features side by side"):
             st.dataframe(tbl, hide_index=True, width="stretch")
 
-    # ---------------- Plain language ----------------
+    # ---------------- Plain language (bank statement style) ----------------
     with tabs[4]:
         s = shap_res["values"]
-        up = [f for f, v in sorted(s.items(), key=lambda kv: kv[1], reverse=True) if v > 0][:3]
-        down = [f for f, v in sorted(s.items(), key=lambda kv: kv[1]) if v < 0][:3]
-        text = (f"For this client, the model gives a risk score of <b>{p:.0%}</b> for missing next month’s payment, "
-                f"which we call <b>{level.lower()}</b> risk. An average client in the training data sits around {shap_res['base']:.0%}.<br><br>")
-        if up:
-            text += "<b>What pushed the risk up the most:</b> " + ", ".join(label(f, x) for f in up) + ".<br><br>"
-        if down:
-            text += "<b>What pulled the risk down the most:</b> " + ", ".join(label(f, x) for f in down) + ".<br><br>"
-        if agree["top3_agreement"] >= 2 / 3:
-            text += "Our two explanation methods mostly point to the same main factors, so the story above is fairly reliable."
-        else:
-            text += "Our two explanation methods pick out different main factors here, so treat the story above with extra care."
-        st.markdown(f'<div class="story">{text}</div>', unsafe_allow_html=True)
-        st.markdown("<br>", unsafe_allow_html=True)
-        st.markdown(
-            '<div class="note"><b>Please keep in mind</b><br>'
-            '• These explanations describe how the <i>model</i> behaves. They do not prove why a real person misses a payment.<br>'
-            '• LIME and SHAP are approximations. They can disagree, especially when inputs are closely related, '
-            'such as the monthly bill amounts.<br>'
-            '• LIME draws random samples, so its details can change a little from run to run.<br>'
-            '• The model learned from 2005 data from Taiwan. It should not be used for real credit decisions, '
-            'and it uses personal details such as age and sex, which raises fairness concerns.<br>'
-            '• The model was trained to catch defaulters, so its scores run higher than real default frequencies '
-            '(about 22% of clients default). Read them as relative risk scores, not exact probabilities.</div>',
-            unsafe_allow_html=True)
+        base = shap_res["base"]
+        order = sorted(s.items(), key=lambda kv: abs(kv[1]), reverse=True)
+        top, rest = order[:7], order[7:]
+
+        rows_html, running, i = "", base, 0
+        for f, v in top:
+            running += v
+            kind = "debit" if v > 0 else "credit"
+            tag = "RISK ADDED" if v > 0 else "RISK REMOVED"
+            rows_html += (f'<div class="st-row st-grid {kind}" style="animation-delay:{0.4 + i * 0.15:.2f}s">'
+                          f'<div class="st-desc">{label(f, x)}<span class="st-tag">{tag}</span></div>'
+                          f'<div class="st-amt">{v * 100:+.1f}</div><div class="st-bal">{running * 100:.1f}%</div></div>')
+            i += 1
+        if rest:
+            rest_sum = sum(v for _, v in rest)
+            running += rest_sum
+            kind = "debit" if rest_sum > 0 else "credit"
+            rows_html += (f'<div class="st-row st-grid {kind}" style="animation-delay:{0.4 + i * 0.15:.2f}s">'
+                          f'<div class="st-desc">All {len(rest)} other features combined</div>'
+                          f'<div class="st-amt">{rest_sum * 100:+.1f}</div><div class="st-bal">{running * 100:.1f}%</div></div>')
+            i += 1
+        t_close = 0.4 + i * 0.15
+        rows_html += (f'<div class="st-row st-grid total" style="animation: rowIn .5s ease {t_close:.2f}s forwards, '
+                      f'balancePulse 2.2s ease-in-out {t_close + 0.6:.2f}s 3;">'
+                      f'<div class="st-desc">Closing risk score</div><div class="st-amt"></div>'
+                      f'<div class="st-bal">{p * 100:.1f}%</div></div>')
+
+        statement = (
+            '<div class="stmt">'
+            '<div class="stmt-head"><div><div class="stmt-title">RISK STATEMENT</div>'
+            f'<div class="stmt-sub">Statement period: April to September 2005<br>'
+            f'Account: client profile · credit limit {x["limit_bal"]:,.0f} NT dollars · age {x["age"]:.0f}</div></div>'
+            '<div class="coins"><span class="coin"></span><span class="coin"></span><span class="coin"></span></div></div>'
+            '<div class="stmt-summary">'
+            f'<div class="stmt-box"><div class="l">Opening score · average client</div><div class="v">{base * 100:.1f}%</div></div>'
+            f'<div class="stmt-box"><div class="l">Closing score · this client</div><div class="v">{p * 100:.1f}%</div></div></div>'
+            '<div class="st-grid st-head"><div>Description</div><div>Change (pts)</div><div>Running score</div></div>'
+            + rows_html +
+            '<div class="stmt-foot"><div>Amounts are percentage points of the model’s risk score, from SHAP values. '
+            'Red lines add risk and green lines remove it. Opening score plus all lines equals the closing score.</div>'
+            f'<div class="stamp" style="--c:{color}; animation-delay:{t_close + 0.5:.2f}s">{level} risk</div></div>'
+            '</div>')
+
+        left, right = st.columns([3, 2], gap="large")
+        with left:
+            title("Your risk statement", "Each line shows how one factor moved the score away from the average client.")
+            st.markdown(statement, unsafe_allow_html=True)
+        with right:
+            up = [f for f, v in sorted(s.items(), key=lambda kv: kv[1], reverse=True) if v > 0][:3]
+            down = [f for f, v in sorted(s.items(), key=lambda kv: kv[1]) if v < 0][:3]
+            text = (f"For this client, the model gives a risk score of <b>{p:.0%}</b> for missing next month’s payment, "
+                    f"which we call <b>{level.lower()}</b> risk. An average client in the training data sits around {base:.0%}.<br><br>")
+            if up:
+                text += "<b>What pushed the risk up the most:</b> " + ", ".join(label(f, x) for f in up) + ".<br><br>"
+            if down:
+                text += "<b>What pulled the risk down the most:</b> " + ", ".join(label(f, x) for f in down) + ".<br><br>"
+            if agree["top3_agreement"] >= 2 / 3:
+                text += "Our two explanation methods mostly point to the same main factors, so the story above is fairly reliable."
+            else:
+                text += "Our two explanation methods pick out different main factors here, so treat the story above with extra care."
+            title("In plain words")
+            st.markdown(f'<div class="story">{text}</div>', unsafe_allow_html=True)
+            st.markdown("<br>", unsafe_allow_html=True)
+            st.markdown(
+                '<div class="note"><b>Please keep in mind</b><br>'
+                '• These explanations describe how the <i>model</i> behaves. They do not prove why a real person misses a payment.<br>'
+                '• LIME and SHAP are approximations. They can disagree, especially when inputs are closely related, '
+                'such as the monthly bill amounts.<br>'
+                '• LIME draws random samples, so its details can change a little from run to run.<br>'
+                '• The model learned from 2005 data from Taiwan. It should not be used for real credit decisions, '
+                'and it uses personal details such as age and sex, which raises fairness concerns.<br>'
+                '• The model was trained to catch defaulters, so its scores run higher than real default frequencies '
+                '(about 22% of clients default). Read them as relative risk scores, not exact probabilities.</div>',
+                unsafe_allow_html=True)
 
 st.markdown('<div style="text-align:center;color:#64748b;font-size:.8rem;margin-top:2.5rem">'
             'Built for the Introduction to Machine Learning course · model and explainers are loaded from saved files and never retrained</div>',
