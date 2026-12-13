@@ -1,0 +1,18 @@
+Observation: test row 5112
+Top-3 per seed:
+  seed_0: ['pay_1', 'pay_2', 'pay_4']
+  seed_1: ['pay_1', 'pay_2', 'pay_4']
+  seed_2: ['pay_1', 'pay_2', 'pay_4']
+  seed_3: ['pay_1', 'pay_2', 'pay_4']
+  seed_4: ['pay_1', 'pay_2', 'pay_4']
+Mean pairwise Jaccard overlap of top-3 sets: 1.00
+Per feature (mean, std over 5 seeds, share of seeds with the same sign):
+  pay_1      mean=+0.2457 sd=0.0056 sign_consistency=1.0
+  pay_2      mean=+0.1093 sd=0.0008 sign_consistency=1.0
+  pay_4      mean=+0.0885 sd=0.0035 sign_consistency=1.0
+  pay_3      mean=+0.0853 sd=0.0033 sign_consistency=1.0
+  limit_bal  mean=+0.0606 sd=0.0010 sign_consistency=1.0
+  pay_5      mean=+0.0595 sd=0.0051 sign_consistency=1.0
+  pay_6      mean=+0.0511 sd=0.0035 sign_consistency=1.0
+  pay_amt3   mean=+0.0246 sd=0.0023 sign_consistency=1.0
+LIME R2 over seeds: mean=0.693 sd=0.011

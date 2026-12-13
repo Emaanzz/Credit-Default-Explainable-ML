@@ -1,0 +1,33 @@
+=== Case 1_high_fidelity_strong_agreement (test row 5112) ===
+RF P(default)=0.921  true label=1
+LIME R2=0.685  local pred=1.056 vs RF 0.921
+SHAP base=0.403 recon=0.921 err=1.2e-08
+Top-3 LIME: pay_1, pay_2, pay_4
+Top-3 SHAP: pay_1, pay_2, pay_4
+Top-3 agreement=1.00  directional=1.0
+Feature values: pay_1=2, pay_2=2, pay_4=2
+LIME weights: {'pay_1': 0.2497, 'pay_2': 0.1108, 'pay_4': 0.0886, 'pay_3': 0.0867, 'limit_bal': 0.0643, 'pay_6': 0.0555, 'pay_5': 0.055, 'pay_amt3': 0.0319, 'pay_amt1': 0.0268, 'bill_amt1': -0.0134}
+SHAP values (top 6): {'pay_1': 0.2226, 'pay_2': 0.0773, 'pay_4': 0.0523, 'pay_3': 0.0461, 'pay_5': 0.0398, 'pay_6': 0.0322}
+
+=== Case 2_low_fidelity (test row 167) ===
+RF P(default)=0.194  true label=0
+LIME R2=0.099  local pred=0.234 vs RF 0.194
+SHAP base=0.403 recon=0.194 err=4.7e-09
+Top-3 LIME: pay_1, pay_amt2, pay_2
+Top-3 SHAP: limit_bal, pay_1, pay_amt1
+Top-3 agreement=0.33  directional=1.0
+Feature values: limit_bal=230000, pay_1=-1, pay_2=-1, pay_amt1=6500, pay_amt2=6500
+LIME weights: {'pay_1': -0.0746, 'pay_amt2': -0.0446, 'pay_2': -0.0346, 'pay_3': -0.0275, 'pay_amt1': -0.025, 'limit_bal': -0.0219, 'pay_amt3': -0.0183, 'pay_6': -0.0148, 'marriage': -0.0145, 'pay_4': -0.0144}
+SHAP values (top 6): {'limit_bal': -0.0385, 'pay_1': -0.0379, 'pay_amt1': -0.0205, 'pay_amt3': -0.0198, 'pay_amt2': -0.0193, 'pay_2': -0.0173}
+
+=== Case 3_lime_shap_disagreement (test row 5302) ===
+RF P(default)=0.158  true label=0
+LIME R2=0.193  local pred=0.283 vs RF 0.158
+SHAP base=0.403 recon=0.158 err=3.6e-09
+Top-3 LIME: pay_1, pay_amt2, pay_2
+Top-3 SHAP: pay_1, pay_amt3, pay_amt6
+Top-3 agreement=0.33  directional=1.0
+Feature values: pay_1=0, pay_2=0, pay_amt2=5820, pay_amt3=5670, pay_amt6=4470
+LIME weights: {'pay_1': -0.1115, 'pay_amt2': -0.0343, 'pay_2': -0.0268, 'pay_4': -0.0239, 'pay_amt3': -0.0239, 'pay_amt1': -0.0236, 'limit_bal': 0.0187, 'pay_3': -0.0168, 'pay_amt6': -0.015, 'bill_amt2': 0.0139}
+SHAP values (top 6): {'pay_1': -0.0523, 'pay_amt3': -0.0343, 'pay_amt6': -0.0268, 'pay_amt1': -0.026, 'pay_amt5': -0.0243, 'pay_amt2': -0.0212}
+
