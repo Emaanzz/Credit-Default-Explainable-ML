@@ -110,7 +110,7 @@ The model learned from 2005 data from Taiwan and must not be used for real credi
 
 - **Emaan Tariq** (Member 1): data cleaning and split, EDA, Logistic Regression baseline, agreement metrics and explanation evaluation, Streamlit interface and deployment, repository setup.
 - **Bareera Rehan**: XGBoost tuning and experiment records.
-- **Junaid Ahmed**: Random Forest tuning and experiment records.
+- **Junaid Iqbal**: Random Forest tuning and experiment records.
 
 ## AI tools declaration
 
